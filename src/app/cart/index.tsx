@@ -1,6 +1,6 @@
 import Address from "@/components/address";
 import OrderItems from "@/components/order/orderItems";
-import { AntDesign, Ionicons } from "@expo/vector-icons";
+import { AntDesign } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { FC, useState } from "react";
 import {
@@ -10,7 +10,6 @@ import {
   Pressable,
   ScrollView,
   Text,
-  TextInput,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -78,26 +77,6 @@ const Cart: FC = () => {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          {/* Section Header: Numbered Badge + Title + Change/Cancel Toggle */}
-          {/* <View className="flex-row justify-between items-center mb-3.5">
-            <View className="flex-row items-center gap-2.5">
-              <View className="w-6 h-6 rounded-full bg-[#C45A34] items-center justify-center">
-                <Text className="text-white text-xs font-bold">1</Text>
-              </View>
-              <Text
-                style={{ fontFamily: "serif" }}
-                className="text-lg font-bold text-[#1E1E1E]"
-              >
-                Delivery address
-              </Text>
-            </View>
-
-            <Pressable onPress={toggleAddressForm} hitSlop={8}>
-              <Text className="text-xs font-semibold text-[#C45A34]">
-                {isEditingAddress ? "Cancel" : "Change"}
-              </Text>
-            </Pressable>
-          </View> */}
 
           {/* Conditional View: Expanded Form vs. Compact Address Summary */}
           <Address
