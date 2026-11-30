@@ -62,7 +62,7 @@ const OrderItems: FC<Props> = () => {
           </View>
         </View>
       </View>
-    </View>
+    </View>  
   );
 };
 
