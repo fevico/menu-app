@@ -1,3 +1,4 @@
+import OrderItems from "@/components/order/orderItems";
 import { AntDesign, Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { FC, useState } from "react";
@@ -27,7 +28,7 @@ const Cart: FC = () => {
   const router = useRouter();
 
   // Controls whether the form ("Cancel") or summary card ("Change") is displayed
-  const [isEditingAddress, setIsEditingAddress] = useState(true);
+  const [isEditingAddress, setIsEditingAddress] = useState(false);
 
   const [address, setAddress] = useState<DeliveryAddress>({
     label: "Home",
@@ -264,6 +265,9 @@ const Cart: FC = () => {
               </View>
             </Pressable>
           )}
+
+          {/* order details */}
+          <OrderItems/>
         </ScrollView>
 
         {/* Bottom Sticky Action Footer */}
