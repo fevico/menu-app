@@ -13,7 +13,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
+ 
 interface DeliveryAddress {
   label: string;
   fullName: string;
@@ -98,6 +98,7 @@ const Cart: FC = () => {
                 toggleAddressForm();
               } else {
                 // Proceed to payment
+                // 
               }
             }}
             className={`w-full py-3.5 rounded-2xl items-center justify-center ${
