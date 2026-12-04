@@ -59,6 +59,7 @@ const Cart: FC = () => {
     expiryDate: "08/26",
     securityCode: "457",
   });
+  const isEditingAny = isEditingAddress || isEditingPayment;
 
   const toggleAddressForm = () => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -67,8 +68,8 @@ const Cart: FC = () => {
 
   const togglePaymentForm = () => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    setIsEditingPayment((prev) => !prev)
-  }
+    setIsEditingPayment((prev) => !prev);
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-[#FBF9F5]" edges={["top", "bottom"]}>
@@ -126,21 +127,22 @@ const Cart: FC = () => {
         <View className="px-5 pt-3 pb-4 bg-[#FBF9F5] border-t border-[#EFECE6]">
           <Pressable
             onPress={() => {
-              if (isEditingAddress) {
-                toggleAddressForm();
-              }else if(isEditingPayment){
-                togglePaymentForm();
-              }
-               else {
+              if (isEditingAny) {
+                LayoutAnimation.configureNext(
+                  LayoutAnimation.Presets.easeInEaseOut,
+                );
+                setIsEditingAddress(false);
+                setIsEditingPayment(false);
+              } else {
                 // Proceed to payment
               }
             }}
             className={`w-full py-3.5 rounded-2xl items-center justify-center ${
-              isEditingAddress ? "bg-[#E2B7A6]" : "bg-[#C45A34]"
+              isEditingAny ? "bg-[#E2B7A6]" : "bg-[#C45A34]"
             }`}
           >
             <Text className="text-white text-sm font-bold">
-              {isEditingAddress
+              {isEditingAny
                 ? "Save your details to continue"
                 : "Proceed to payment"}
             </Text>
