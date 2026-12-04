@@ -1,4 +1,5 @@
 import Address from "@/components/address";
+import OrderSummary from "@/components/order-summary";
 import OrderItems from "@/components/order/orderItems";
 import PaymentMethod from "@/components/payment-method";
 import { AntDesign } from "@expo/vector-icons";
@@ -121,6 +122,9 @@ const Cart: FC = () => {
             setPayment={setCard}
             togglePaymentForm={togglePaymentForm}
           />
+
+          {/* order summary */}
+          <OrderSummary/>
         </ScrollView>
 
         {/* Bottom Sticky Action Footer */}
