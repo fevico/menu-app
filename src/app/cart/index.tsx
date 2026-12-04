@@ -27,11 +27,11 @@ interface DeliveryAddress {
 
 interface PaymentMethod {
   label: string;
-  lastNumber?: number;
+  lastNumber: number;
   cardHolder: string;
   cardNumber: string;
   expiryDate: string;
-  seccurityCode: number;
+  securityCode: string;
 }
 
 const Cart: FC = () => {
@@ -57,7 +57,7 @@ const Cart: FC = () => {
     cardHolder: "Alex Morgan",
     cardNumber: "4242 4242 4242 4242",
     expiryDate: "08/26",
-    seccurityCode: 457,
+    securityCode: "457",
   });
 
   const toggleAddressForm = () => {
@@ -128,7 +128,10 @@ const Cart: FC = () => {
             onPress={() => {
               if (isEditingAddress) {
                 toggleAddressForm();
-              } else {
+              }else if(isEditingPayment){
+                togglePaymentForm();
+              }
+               else {
                 // Proceed to payment
               }
             }}

@@ -1,14 +1,14 @@
-import { Ionicons } from "@expo/vector-icons";
+import { MaterialIcons } from "@expo/vector-icons";
 import { Dispatch, FC, SetStateAction } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 
 export interface PaymentMethod {
-    label: string;
+  label: string;
   cardHolder: string;
   cardNumber: string;
   expiryDate: string;
   securityCode: string;
-  lastNumber: number
+  lastNumber: number;
 }
 
 interface Props {
@@ -28,7 +28,7 @@ const PaymentMethod: FC<Props> = ({
     <View>
       {/* Section Header: Numbered Badge + Title + Change/Cancel Toggle */}
       <View className="flex-row justify-between items-center mb-3.5">
-        <View className="flex-row items-center gap-2.5">
+        <View className="flex-row items-center gap-2.5 mt-4">
           <View className="w-6 h-6 rounded-full bg-[#C45A34] items-center justify-center">
             <Text className="text-white text-xs font-bold">3</Text>
           </View>
@@ -36,7 +36,7 @@ const PaymentMethod: FC<Props> = ({
             style={{ fontFamily: "serif" }}
             className="text-lg font-bold text-[#1E1E1E]"
           >
-            Payment Method 
+            Payment Method
           </Text>
         </View>
 
@@ -53,7 +53,7 @@ const PaymentMethod: FC<Props> = ({
           {/* Card Subheader */}
           <View className="flex-row items-center gap-3 mb-4">
             <View className="w-10 h-10 rounded-full bg-[#FDF3EE] items-center justify-center">
-              <Ionicons name="location-outline" size={18} color="#C45A34" />
+              <MaterialIcons name="payment" color="#C45A34" size={18} />
             </View>
             <View>
               <Text
@@ -62,9 +62,6 @@ const PaymentMethod: FC<Props> = ({
               >
                 Add payment details
               </Text>
-              {/* <Text className="text-[11px] text-neutral-400">
-                Tell us exactly where to bring your order.
-              </Text> */}
             </View>
           </View>
 
@@ -143,7 +140,7 @@ const PaymentMethod: FC<Props> = ({
           className="bg-white rounded-2xl p-4 border border-[#EFECE6] flex-row items-center gap-3 shadow-xs"
         >
           <View className="w-10 h-10 rounded-full bg-[#FDF3EE] items-center justify-center">
-            <Ionicons name="location-outline" size={18} color="#C45A34" />
+            <MaterialIcons name="payment" color="#C45A34" size={18} />
           </View>
           <View className="flex-1">
             <View className="flex-row items-center gap-2">
@@ -151,7 +148,7 @@ const PaymentMethod: FC<Props> = ({
                 {card.label || "Payment"}
               </Text>
               <Text className="text-xs text-neutral-400">
-                 {card.lastNumber}
+                {card.lastNumber}
               </Text>
             </View>
             <Text className="text-xs text-neutral-500 mt-0.5" numberOfLines={1}>
