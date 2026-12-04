@@ -1,5 +1,6 @@
 import Address from "@/components/address";
 import OrderItems from "@/components/order/orderItems";
+import PaymentMethod from "@/components/payment-method";
 import { AntDesign } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { FC, useState } from "react";
@@ -13,7 +14,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
- 
+
 interface DeliveryAddress {
   label: string;
   fullName: string;
@@ -24,11 +25,21 @@ interface DeliveryAddress {
   note: string;
 }
 
+interface PaymentMethod {
+  label: string;
+  lastNumber?: number;
+  cardHolder: string;
+  cardNumber: string;
+  expiryDate: string;
+  seccurityCode: number;
+}
+
 const Cart: FC = () => {
   const router = useRouter();
 
   // Controls whether the form ("Cancel") or summary card ("Change") is displayed
   const [isEditingAddress, setIsEditingAddress] = useState(false);
+  const [isEditingPayment, setIsEditingPayment] = useState(false);
 
   const [address, setAddress] = useState<DeliveryAddress>({
     label: "Home",
@@ -40,10 +51,24 @@ const Cart: FC = () => {
     note: "Leave with concierge",
   });
 
+  const [card, setCard] = useState<PaymentMethod>({
+    label: "Visa",
+    lastNumber: 4242,
+    cardHolder: "Alex Morgan",
+    cardNumber: "4242 4242 4242 4242",
+    expiryDate: "08/26",
+    seccurityCode: 457,
+  });
+
   const toggleAddressForm = () => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setIsEditingAddress((prev) => !prev);
   };
+
+  const togglePaymentForm = () => {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setIsEditingPayment((prev) => !prev)
+  }
 
   return (
     <SafeAreaView className="flex-1 bg-[#FBF9F5]" edges={["top", "bottom"]}>
@@ -77,7 +102,6 @@ const Cart: FC = () => {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-
           {/* Conditional View: Expanded Form vs. Compact Address Summary */}
           <Address
             address={address}
@@ -87,7 +111,15 @@ const Cart: FC = () => {
           />
 
           {/* order details */}
-          <OrderItems/>
+          <OrderItems />
+
+          {/* payment method */}
+          <PaymentMethod
+            card={card}
+            isEditingPaymentMethod={isEditingPayment}
+            setPayment={setCard}
+            togglePaymentForm={togglePaymentForm}
+          />
         </ScrollView>
 
         {/* Bottom Sticky Action Footer */}
@@ -98,7 +130,6 @@ const Cart: FC = () => {
                 toggleAddressForm();
               } else {
                 // Proceed to payment
-                // 
               }
             }}
             className={`w-full py-3.5 rounded-2xl items-center justify-center ${
@@ -121,4 +152,4 @@ const Cart: FC = () => {
   );
 };
 
-export default Cart; 
+export default Cart;
